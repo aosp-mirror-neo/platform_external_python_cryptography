@@ -26,6 +26,8 @@ class TOTP:
         backend: typing.Any = None,
         enforce_key_length: bool = True,
     ):
+        if time_step <= 0:
+            raise ValueError("time_step must be positive.")
         self._time_step = time_step
         self._hotp = HOTP(
             key, length, algorithm, enforce_key_length=enforce_key_length

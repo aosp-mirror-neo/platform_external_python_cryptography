@@ -148,3 +148,10 @@ class TestTOTP:
 
         with pytest.raises(TypeError):
             totp.generate(typing.cast(typing.Any, "test"))
+
+    @pytest.mark.parametrize("time_step", [0, -1, -30])
+    def test_invalid_time_step(self, time_step):
+        key = b"12345678901234567890"
+
+        with pytest.raises(ValueError):
+            TOTP(key, 8, hashes.SHA1(), time_step)

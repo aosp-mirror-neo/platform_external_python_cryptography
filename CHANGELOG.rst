@@ -8,6 +8,9 @@ Changelog
 
 .. note:: This version is not yet released and is under active development.
 
+* :class:`~cryptography.hazmat.primitives.twofactor.totp.TOTP` now raises
+  ``ValueError`` for a non-positive ``time_step``. Previously zero and
+  negative values were accepted.
 * :class:`~cryptography.hazmat.primitives.padding.PKCS7` and
   :class:`~cryptography.hazmat.primitives.padding.ANSIX923` now raise
   ``ValueError`` for a ``block_size`` of zero. Previously a zero block size
