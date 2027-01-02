@@ -200,7 +200,9 @@ impl Scrypt {
         .map_err(|_| {
             // memory required formula explained here:
             // https://blog.filippo.io/the-scrypt-parameters/
-            let min_memory = 128 * self.n * self.r / (1024 * 1024);
+            // Divide out 128 before multiplying in u128 so n * r cannot
+            // overflow for any u64 parameters (1024 * 1024 / 128 == 8192).
+            let min_memory = u128::from(self.n) * u128::from(self.r) / (1024 * 1024 / 128);
             CryptographyError::from(pyo3::exceptions::PyMemoryError::new_err(format!(
                 "Not enough memory to derive key. These parameters require {min_memory}MB of memory."
             )))

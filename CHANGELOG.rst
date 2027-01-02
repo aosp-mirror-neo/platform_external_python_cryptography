@@ -12,6 +12,9 @@ Changelog
   :class:`~cryptography.hazmat.primitives.padding.ANSIX923` now raise
   ``ValueError`` for a ``block_size`` of zero. Previously a zero block size
   was accepted and padding or unpadding panicked.
+* :class:`~cryptography.hazmat.primitives.kdf.scrypt.Scrypt` now raises
+  ``MemoryError`` with the required memory size when ``128 * n * r`` overflows
+  ``u64``. Previously it panicked with ``PanicException``.
 * :func:`~cryptography.hazmat.primitives.asymmetric.rsa.rsa_recover_private_exponent`
   and :func:`~cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp` now
   raise ``ValueError`` when the result does not exist, for example for a public

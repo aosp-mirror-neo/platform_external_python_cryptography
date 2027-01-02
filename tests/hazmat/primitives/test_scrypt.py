@@ -113,6 +113,20 @@ class TestScrypt:
         with pytest.raises(MemoryError):
             scrypt.derive(password)
 
+    @pytest.mark.parametrize(
+        ("n", "r"),
+        [
+            (2**32, 2**25),
+            (2**63, 2),
+            (2**63, 2**64 - 1),
+        ],
+    )
+    def test_scrypt_memory_error_large_params(self, n, r):
+        expected_mb = (n * r) // 8192
+        scrypt = Scrypt(b"NaCl", 64, n, r, 1)
+        with pytest.raises(MemoryError, match=f"require {expected_mb}MB "):
+            scrypt.derive(b"NaCl")
+
     def test_password_not_bytes(self):
         password = 1
         work_factor = 1024
